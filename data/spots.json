@@ -9,7 +9,8 @@
     "photo": "https://github.com/user-attachments/assets/203a0e5d-ae84-4553-93fe-fe442edb7c90",
     "youtube": "https://youtu.be/F4jcAJ014tU?si=7B2PC2OLNnX6_edu",
     "youtube2": "https://youtube.com/shorts/XfUT41sUD_4?feature=share",
-    "homepage": "https://www.gyoda-kankoukyoukai.jp/lotus.html"
+    "homepage": "https://www.gyoda-kankoukyoukai.jp/lotus.html",
+    "desc": "古代蓮をはじめ、さまざまな蓮の花を楽しめる公園。夏は午前中の散策がおすすめです。古代蓮会館では蓮について学び、展望室から周辺の景色を眺められます。\n\n【利用時間】\n公園は終日利用可。古代蓮会館は通常9:00～16:30（受付16:00まで）。開花期は時間変更あり。\n\n【駐車場】\nあり。通常無料、蓮・田んぼアートの指定期間は有料。\n\n※来園前に公式サイトで最新情報をご確認ください。"
   },
   {
     "id": "spot-002",
@@ -20,7 +21,8 @@
     "color": "#22c55e",
     "photo": "https://github.com/user-attachments/assets/22a094e1-de08-4899-9c70-b3c8c10418d5",
     "youtube2": "https://youtube.com/shorts/Ys61rD0B9cM?si=Q80cr9QZ9f2FQkaD",
-    "homepage": "https://www.gyoda-kankoukyoukai.jp/spot/671"
+    "homepage": "https://www.gyoda-kankoukyoukai.jp/spot/671",
+    "desc": "大型古墳が集まる、行田の歴史を感じられる公園。古墳を眺めながら散策でき、隣接する博物館では出土品などを通して古代の暮らしを学べます。\n\n【利用時間】\n公園は終日利用可。博物館は9:00～16:30（入館16:00まで）、7・8月は17:00まで（入館16:30まで）。\n\n【駐車場】\nあり・無料。\n\n※来園前に公式サイトで最新情報をご確認ください。"
   },
   {
     "id": "spot-003",
@@ -32,7 +34,7 @@
     "photo": "https://github.com/user-attachments/assets/20e5b0c6-9aa5-44d4-abd8-cbdc5765d3ee",
     "youtube2": "https://youtube.com/shorts/skSTB2O5SkI?feature=share",
     "homepage": "https://www.gyoda-kankoukyoukai.jp/spot/973",
-    "desc": "行田市の歴史を学ぶことができる博物館。そのまま忍城の中も見学できます！"
+    "desc": "忍城本丸跡にある博物館。行田の歴史や足袋産業について学べるほか、館内から忍城の御三階櫓を見学できます。\n\n【開館時間】\n9:00～16:30（最終入館16:00）。休館日は公式カレンダーをご確認ください。\n\n【駐車場】\nあり。"
   },
   {
     "id": "spot-004",
@@ -41,7 +43,7 @@
     "lon": 139.43219535581972,
     "category": "station",
     "color": "#2563eb",
-    "desc": "JR高崎線の駅。大宮まで約40分、上野・東京・新宿・渋谷などの都内主要駅から乗り換えなしでアクセス可能！"
+    "desc": "JR高崎線の駅。大宮・上野・新宿方面から行田を訪れる際の玄関口です。市内循環バスを利用して観光スポットへ移動できます。\n\n【利用時間】\n列車の運行時間に準じます。始発・終電はJR公式時刻表をご確認ください。"
   },
   {
     "id": "spot-005",
@@ -51,7 +53,7 @@
     "category": "station",
     "color": "#2563eb",
     "homepage": "https://www.chichibu-railway.co.jp/station/06_gyoda.html",
-    "desc": "秩父鉄道の駅。忍城や市街地散策の最寄り駅として利用できます。"
+    "desc": "秩父鉄道の駅。忍城や行田八幡神社など、市街地の観光を始める拠点として利用できます。JR行田駅とは別の駅です。\n\n【利用時間】\n列車の運行時間に準じます。始発・終電は公式時刻表をご確認ください。\n\n【駐車場】\n一日貸駐車場あり。料金・利用条件は鉄道会社へご確認ください。"
   },
   {
     "id": "spot-006",
@@ -61,7 +63,7 @@
     "photo": "https://github.com/user-attachments/assets/07db42d8-4bb5-4adf-87a9-c297da421e31",
     "category": "sightseeing",
     "color": "#22c55e",
-    "desc": "忍城の名残の堀や沼を基に整備した公園。四季の変化が魅力で、憩いの場となっています。お散歩にオススメ！"
+    "desc": "忍城の堀や沼の名残を生かした、水辺の公園。池や季節の草花を眺めながら、ゆっくり散歩を楽しめます。\n\n【利用時間】\n終日利用可・入園無料。\n\n【駐車場】\nあり・無料。"
   },
   {
     "id": "spot-007",
@@ -72,7 +74,7 @@
     "photo": "https://github.com/user-attachments/assets/3db6cd27-b29f-468d-a181-a3f6afd092eb",
     "color": "#22c55e",
     "homepage": "https://www.gyoda-kankoukyoukai.jp/spot/1004",
-    "desc": "「封じの宮」と称され、虫封じや難病封じお年寄りの、ぼけ封じなどの封じ祈願が継承されています。花手水を鑑賞できるかも‼"
+    "desc": "「封じの宮」として知られる神社。参拝とともに、境内を彩る花手水も楽しめます。花手水の実施状況は時期によって異なります。\n\n【参拝時間】\n終日参拝可。祈願・授与品の受付時間は神社へご確認ください。\n\n【駐車場】\nあり・無料。"
   },
   {
     "id": "spot-008",
@@ -83,7 +85,7 @@
     "photo": "https://github.com/user-attachments/assets/ae9c1ee6-0556-4d4f-aded-4680fdd0ac46",
     "color": "#22c55e",
     "homepage": "https://www.gyoda-kankoukyoukai.jp/spot/733",
-    "desc": "元々は牧野本店という足袋工場。展示物や足袋づくりの実演を見学可能‼My足袋づくり体験も‼（要予約）"
+    "desc": "かつての足袋工場を活用した博物館。足袋づくりの道具や実演を通して、行田のものづくりの歴史に触れられます。足袋づくり体験は事前予約が必要です。\n\n【開館時間】\n土・日曜日10:00～15:00を基本とする予約制。2026年11月から事前予約が必要です。\n\n【駐車場】\nあり。利用場所は予約時にご確認ください。"
   },
   {
     "id": "spot-009",
@@ -93,7 +95,8 @@
     "category": "onsen",
     "photo": "https://github.com/user-attachments/assets/803455aa-7948-42c6-a536-0923c4631ad4",
     "color": "#FFEC50",
-    "homepage": "https://mominoyu.com/"
+    "homepage": "https://mominoyu.com/",
+    "desc": "観光の途中や帰りに立ち寄れる天然温泉施設。館内には食事処や大衆演劇の劇場もあり、入浴と合わせて楽しめます。\n\n【営業時間】\n9:00～23:00（最終入館22:30）。原則年中無休、臨時休館あり。\n\n【駐車場】\nあり。"
   },
   {
     "id": "spot-010",
@@ -103,7 +106,8 @@
     "category": "sightseeing",
     "color": "#22c55e",
     "photo": "https://github.com/user-attachments/assets/5121549f-5275-4281-8a67-70ecdb09758e",
-    "youtube2": "https://youtube.com/shorts/aWfyMtGJwGM?si=SQ0PCV78lAXAI4vR"
+    "youtube2": "https://youtube.com/shorts/aWfyMtGJwGM?si=SQ0PCV78lAXAI4vR",
+    "desc": "さきたま古墳群に隣接し、浅間塚と呼ばれる古墳の上に建つ神社。古墳めぐりと合わせて、歴史を感じながら参拝できます。\n\n【参拝時間】\n終日参拝可。御祈祷は予約制で、公式の受付案内は10:00～16:00。\n\n【駐車場】\nあり・無料。"
   },
   {
     "id": "spot-011",
@@ -111,9 +115,9 @@
     "lat": 36.13895781856619,
     "lon": 139.45167731963446,
     "category": "food",
-    "desc": "行田名物のゼリーフライとフライが有名なお店‼ 月曜定休、火～日11:00-17:00",
     "photo": "https://github.com/user-attachments/assets/9047c74b-6564-4074-949a-3ba6e429cac3",
-    "color": "#ef4444"
+    "color": "#ef4444",
+    "desc": "行田名物のフライとゼリーフライを味わえるお店。忍城観光の途中の食事や、持ち帰りにも利用できます。\n\n【営業時間】\n11:00～17:00。月曜日・第3火曜日定休。\n\n【駐車場】\nあり。大型バスについては事前に店舗へご確認ください。"
   },
   {
     "id": "spot-012",
@@ -122,7 +126,8 @@
     "lon": 139.48043697306653,
     "photo": "https://github.com/user-attachments/assets/0c6379ff-072f-42db-a421-1d4692592ce7",
     "category": "souvenir",
-    "color": "#F79428"
+    "color": "#F79428",
+    "desc": "前玉神社の近くにある老舗の和菓子店。地域に伝わる「いがまんじゅう」や「塩あんびん餅」などを、お土産に選べます。\n\n【営業時間】\n要確認。公的案内でも8:00～18:30／8:00～19:00と記載が異なります。月曜日定休。\n\n【駐車場】\nあり。"
   },
   {
     "id": "spot-013",
@@ -130,7 +135,8 @@
     "lat": 36.141301805501094,
     "lon": 139.46101358575336,
     "category": "souvenir",
-    "color": "#F79428"
+    "color": "#F79428",
+    "desc": "埼玉銘菓「十万石まんじゅう」の本店。歴史ある蔵造りの店舗で、定番のお菓子や季節の和菓子を選べます。\n\n【営業時間】\n9:00～18:00。定休日なし。\n\n【駐車場】\nあり・14台。店舗脇から奥へお進みください。"
   },
   {
     "id": "spot-014",
@@ -138,7 +144,8 @@
     "lat": 36.13592755579241,
     "lon": 139.46549395962916,
     "category": "onsen",
-    "color": "#FFEC50"
+    "color": "#FFEC50",
+    "desc": "行田市向町にある日帰り温泉施設。まち歩きや観光の帰りに、入浴しながらひと休みできます。古代蓮の里とは別の場所にあります。\n\n【営業時間】\n10:00～22:00。第3水曜日休館。\n\n【駐車場】\nあり・最大200台。"
   },
   {
     "id": "spot-015",
@@ -146,7 +153,8 @@
     "lat": 36.13602502473986,
     "lon": 139.4463881848658,
     "category": "food",
-    "color": "#ef4444"
+    "color": "#ef4444",
+    "desc": "行田市城西にあるラーメン店。忍城周辺の観光と合わせて、昼食や夕食に立ち寄れます。\n\n【営業時間】\n掲載情報では11:00～14:00／17:00～21:00、水曜日定休。最新の営業状況は店舗へご確認ください。\n\n【駐車場】\nあり。"
   },
   {
     "id": "spot-016",
@@ -154,7 +162,8 @@
     "lat": 36.11590685683875,
     "lon": 139.46001279507158,
     "category": "food",
-    "color": "#ef4444"
+    "color": "#ef4444",
+    "desc": "行田市に隣接する鴻巣市下忍のお店。地域の名物「フライ」と焼きそばを楽しめ、持ち帰りにも利用できます。\n\n【営業時間】\n地域の取材記事では11:00～15:00。定休日は掲載情報が食い違うため、来店前に店舗へご確認ください。\n\n【駐車場】\nあり。"
   },
   {
     "id": "spot-017",
@@ -163,7 +172,8 @@
     "lon": 139.46291681665127,
     "category": "souvenir",
     "photo": "https://github.com/user-attachments/assets/e3dacf0d-de16-44ec-9ab0-55d1fe112bbf",
-    "color": "#F79428"
+    "color": "#F79428",
+    "desc": "行田で長く足袋づくりを続ける老舗。伝統的な白足袋から個性のある足袋まで、行田のものづくりに触れながら選べます。\n\n【営業時間】\n公式トップページでは9:00～17:00、月～金曜日・毎月第1土曜日営業（祝日休み）。他の公式ページと表記が異なるため、訪問前にご確認ください。"
   },
   {
     "id": "spot-018",
@@ -172,6 +182,7 @@
     "lon": 139.45973182688454,
     "photo": "https://github.com/user-attachments/assets/0ed87dce-55af-4f68-8504-a827ab37c1e7",
     "category": "food",
-    "color": "#ef4444"
+    "color": "#ef4444",
+    "desc": "水城公園のほとりにある、歴史的な洋館を活用したカフェ。散策の途中に、食事やデザートを楽しみながらくつろげます。\n\n【営業時間】\n10:00～17:00（ラストオーダー16:20）。火曜日・年末年始休業、火曜日が祝日の場合は営業。\n\n【駐車場】\nあり・無料。"
   }
 ]
