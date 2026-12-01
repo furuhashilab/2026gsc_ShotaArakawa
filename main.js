@@ -158,6 +158,7 @@ const CATEGORY = GyodaSpotData.categories;
 async function initializeMap() {
     const spots = await GyodaSpotData.load();
     const previewSnapshot = GyodaMapPreview.read(spots);
+    let additionSnapshot = previewSnapshot;
     if (previewSnapshot) {
       spots.splice(0, spots.length, ...previewSnapshot.spots);
       mapPreviewActive = true;
@@ -165,6 +166,7 @@ async function initializeMap() {
     } else if (window.GyodaPublicationData) {
       const publishedSpots = await GyodaPublicationData.load(spots);
       spots.splice(0, spots.length, ...publishedSpots);
+      additionSnapshot = { geojson: await GyodaGeoPublicationData.load() };
     }
 
     // IDs are permanent: do not renumber on reorder or reuse deleted IDs.
@@ -666,7 +668,7 @@ map.addControl(new maplibregl.NavigationControl(), "top-right");    // ◆ ポ�
 
   renderVisibleSpotList();
 map.on("load", () => {
-  if (previewSnapshot) GyodaMapPreview.install(map, previewSnapshot);
+  if (additionSnapshot) GyodaMapPreview.install(map, additionSnapshot);
   // ===== 観光テーマエリア（境界のないグラデーション） =====
   map.addSource("tourism-areas", {
     type: "geojson",
@@ -1066,14 +1068,13 @@ featuredRouteSpots.forEach((spot, index) => {
 });
 
 map.on("click", (event) => {
-  const feature = GyodaMapPreview.pick(map, event.point, previewSnapshot);
+  const feature = GyodaMapPreview.pick(map, event.point, additionSnapshot);
   if (feature) {
     if (isRouteStoryActive) exitRouteStory(false);
     activeSpot = null;
     closeMobileMapPanels();
     const escape = GyodaSpotData.escapeHtml;
     panelBodyEl.innerHTML = `<div class="popup-title">${escape(feature.gyoda.name)}</div>
-      <p class="popup-kind">${escape(GyodaGeoJSON.kinds[feature.geometry.type])} / ${escape(GyodaGeoJSON.categories[feature.gyoda.category])}</p>
       <div class="popup-desc">${escape(feature.gyoda.description)}</div>`;
     panelEl.classList.remove("is-hidden");
     document.body.classList.add("spot-panel-open");

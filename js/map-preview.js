@@ -87,8 +87,10 @@
       map.fitBounds([[bounds[0],bounds[1]],[bounds[2],bounds[3]]], { padding: mobile ? { top: 120, bottom: 80, left: 30, right: 30 } : { top: 130, bottom: 60, left: 285, right: 310 }, maxZoom: 14.5, duration: 600 });
     };
     const button = document.getElementById("preview-fit-additions");
-    button.disabled = false; button.addEventListener("click", fit);
-    fit();
+    if (button) {
+      button.disabled = false; button.addEventListener("click", fit);
+      fit();
+    }
   }
   function pick(map, point, snapshot) {
     if (!snapshot) return null;

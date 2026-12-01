@@ -1,0 +1,12 @@
+.geo-cloud { padding: 16px 0 20px; border-bottom: 1px solid #c4d0ca; }
+.geo-cloud h2 { font-size: 18px; margin: 0 0 12px; }
+.geo-cloud-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px 0; }
+.geo-cloud-row label { flex: 1 1 220px; max-width: 400px; min-width: 0; margin: 0; }
+.geo-cloud-row input, .geo-cloud-row select { width: 100%; }
+.geo-cloud-row a { padding: 12px 0; color: #285b4a; }
+#geo-cloud-status { overflow-wrap: anywhere; }
+#geo-review { width: min(540px, calc(100% - 32px)); max-height: calc(100dvh - 40px); overflow: auto; border: 1px solid #b8c8be; border-radius: 8px; padding: 24px; color: #284e40; background: #fff; }
+#geo-review::backdrop { background: #0006; }
+#geo-review p, #geo-review h3 { white-space: pre-wrap; overflow-wrap: anywhere; }
+#geo-review-before { border-top: 1px solid #c4d0ca; padding-top: 16px; }
+@media (max-width: 600px) { .geo-cloud-row > button { flex: 1 1 100%; } }

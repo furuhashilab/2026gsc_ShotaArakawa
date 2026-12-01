@@ -13,9 +13,10 @@
   let map = null;
   let mapReady = false;
   let fileSequence = 0;
+  let cloudBusy = false;
   function error(message = "") { $("geo-error").textContent = message; $("geo-error").hidden = !message; }
   function status(message) { $("geo-status").textContent = message; }
-  function setDirty(value) { dirty = value; $("geo-save-state").textContent = value ? "未保存の変更あり" : "未保存の変更なし"; }
+  function setDirty(value) { dirty = value; $("geo-save-state").textContent = value ? "端末に未保存の変更あり" : "端末に未保存の変更なし"; }
   const selected = () => added.features.find(feature => feature.id === selectedId);
   function populate(select, values, initial) {
     select.replaceChildren(...values.map(([value, text]) => {
@@ -73,7 +74,7 @@
     draw();
   }
   function renderList() {
-    populate($("geo-selected"), added.features.map(feature => [feature.id, `${api.kinds[feature.geometry.type]} | ${feature.gyoda.name || "（名称未入力）"}`]), selectedId);
+    populate($("geo-selected"), added.features.map(feature => [feature.id, feature.gyoda.name || "（名称未入力）"]), selectedId);
     $("geo-total").textContent = `${added.features.length}件`;
     $("geo-empty").hidden = added.features.length > 0;
     $("geo-detail").hidden = added.features.length === 0;
@@ -84,7 +85,6 @@
     const feature = selected();
     renderList();
     if (feature) {
-      $("geo-kind").textContent = `${api.kinds[feature.geometry.type]} / ${feature.geometry.type}`;
       $("geo-id").textContent = feature.id;
       $("geo-edit-name").value = feature.gyoda.name;
       $("geo-edit-desc").value = feature.gyoda.description;
@@ -95,13 +95,14 @@
     draw();
   }
   $("geo-file").addEventListener("change", async event => {
+    if (cloudBusy) return;
     const file = event.target.files[0]; event.target.value = "";
     const sequence = ++fileSequence;
     if (!file) return;
     try {
       if (file.size > api.MAX_BYTES) throw new Error("ファイルは5MB以内にしてください。");
       const parsed = api.parse(await file.text());
-      if (sequence !== fileSequence) return;
+      if (sequence !== fileSequence || cloudBusy) return;
       if (pending && !confirm("確認待ちのファイルを置き換えますか？")) return;
       pending = parsed;
       pendingIds = parsed.collection.features.map(() => `geo-${crypto.randomUUID()}`);
@@ -147,12 +148,12 @@
     setDirty(true); renderList(); draw();
   });
   $("geo-remove").addEventListener("click", () => {
-    if (!selected() || !confirm("選択中の地物を編集用データから削除しますか？")) return;
+    if (!selected() || !confirm("選択中のデータをこの編集一覧から外しますか？オンライン下書き・公開マップには残ります。")) return;
     added.features = added.features.filter(feature => feature.id !== selectedId);
     showSelected(added.features[0]?.id || "");
     setDirty(true); error();
     if (pending) updatePending();
-    status("地物を削除しました。下書きはまだ更新されていません。");
+    status("編集一覧から外しました。オンライン下書き・公開マップは変更していません。");
   });
   $("geo-save").addEventListener("click", () => {
     try {
@@ -201,6 +202,27 @@
     finally { button.disabled = false; }
   });
   window.addEventListener("beforeunload", event => { if (dirty || pending) { event.preventDefault(); event.returnValue = ""; } });
+  GyodaGeoPublication.mount({
+    getSelected: () => {
+      if (!selected()) throw new Error("追加済みのデータを選んでください。");
+      return structuredClone(selected());
+    },
+    applyFeature: feature => {
+      const features = added.features.filter(item => item.id !== feature.id);
+      const next = { type: "FeatureCollection", features: [...features, structuredClone(feature)] };
+      api.exportText(next);
+      added = next; showSelected(feature.id, true); setDirty(true);
+    },
+    setLocked: locked => {
+      cloudBusy = locked;
+      if (locked) fileSequence++;
+      for (const control of document.querySelectorAll('.geo-layout input, .geo-layout select, .geo-layout textarea, .geo-layout button, .editor-toolbar button')) {
+        if (locked) { control.dataset.cloudDisabled = String(control.disabled); control.disabled = true; }
+        else { control.disabled = control.dataset.cloudDisabled === "true"; delete control.dataset.cloudDisabled; }
+      }
+      if (!locked) { renderList(); updatePending(); }
+    }
+  });
 
   try {
     map = new maplibregl.Map({ container: "geo-map", style: "gyoda-style.json?v=20260721-1", center: [139.47, 36.135], zoom: 12.5, attributionControl: true });
@@ -220,7 +242,7 @@
       updatePending(); draw(); fitAll();
     });
     map.on("click", event => {
-      if (!mapReady) return;
+      if (!mapReady || cloudBusy) return;
       const feature = map.queryRenderedFeatures(event.point, { layers: ["pending-point", "pending-line", "pending-fill", "added-point", "added-line", "added-fill"] })[0];
       if (!feature) return;
       if (feature.source === "pending") { pendingIndex = Number(feature.properties.index); sample(); }
