@@ -22,8 +22,18 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css?v=20261120-2" />
   <link rel="stylesheet" href="css/map-preview.css?v=20261018-2" />
+  <link rel="stylesheet" href="css/map-welcome.css?v=20261201-1" />
 </head>
 <body>
+  <dialog id="map-welcome" class="map-welcome" aria-labelledby="map-welcome-title" aria-describedby="map-welcome-description">
+    <img src="assets/title-lotus.svg" width="48" height="48" alt="" />
+    <h2 id="map-welcome-title">みんつく行田マップへようこそ！</h2>
+    <p id="map-welcome-description">みんなの声で育つ、行田の観光マップです。<br>スポットを見ながら、おすすめの場所や気づいたことを教えてください。</p>
+    <form method="dialog">
+      <button type="submit" autofocus>マップを見る</button>
+    </form>
+  </dialog>
+  <script src="js/map-welcome.js?v=20261201-1"></script>
 
   <main class="map-stage">
     <section class="map-paper" aria-label="みんつく行田マップ">

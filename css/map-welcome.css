@@ -1,0 +1,42 @@
+.map-welcome {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px 24px;
+  overflow: auto;
+  border: 1px solid #d6ded7;
+  border-radius: 8px;
+  background: #fffefb;
+  color: #30463e;
+  box-shadow: 0 12px 40px #0003;
+  text-align: center;
+  font-family: inherit;
+}
+.map-welcome::backdrop { background: rgb(20 35 28 / 35%); }
+.map-welcome h2 {
+  margin: 12px 0;
+  font-size: 20px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+}
+.map-welcome p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.map-welcome button {
+  min-height: 48px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 20px;
+  background: #426e60;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.map-welcome button:hover { background: #34594d; }
+.map-welcome button:focus-visible { outline: 3px solid #b35b83; outline-offset: 4px; }
