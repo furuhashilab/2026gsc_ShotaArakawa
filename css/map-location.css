@@ -1,0 +1,46 @@
+#map .maplibregl-ctrl-geolocate {
+  width: 52px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #284e40;
+  font-family: inherit;
+}
+#map .maplibregl-ctrl-geolocate .maplibregl-ctrl-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+#map .maplibregl-ctrl-geolocate::after {
+  content: '現在地';
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.map-location-status {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, calc(100% - 32px));
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #c4d0ca;
+  border-radius: 6px;
+  background: #fff;
+  color: #284e40;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 14px #0002;
+  pointer-events: none;
+}
+.map-location-status[hidden] { display: none; }
+@media (min-width: 761px) { .route-panel { right: 68px; } }

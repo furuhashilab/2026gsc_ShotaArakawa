@@ -250,9 +250,16 @@ async function initializeMap() {
   center: [139.48, 36.13], // 行田市中心あたり
   zoom: 13,
   pitch: 0,     // ← 3D感
-  bearing: 0  // ← 斜めから見る
+  bearing: 0,  // ← 斜めから見る
+  locale: {
+    'GeolocateControl.FindMyLocation': '現在地を表示・追従',
+    'GeolocateControl.LocationNotAvailable': '現在地を取得できません'
+  }
 });
 
+GyodaMapLocation.mount(map, () => {
+  if (isRouteStoryActive) exitRouteStory(false);
+});
 map.addControl(new maplibregl.NavigationControl(), "top-right");    // ◆ ポップアップ & マーカー追加
 
   const routePanelEl = document.getElementById("route-panel") ?? (() => {
