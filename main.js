@@ -178,6 +178,22 @@ async function initializeMap() {
       spotsById.set(spot.id, spot);
     });
 
+    // Keep one list entry per feature, even when a MultiPoint has several pins.
+    const iconFeatureIds = new Set();
+    const extraPins = [];
+    for (const feature of additionSnapshot?.geojson.features ?? []) {
+      const { category, name, description } = feature.gyoda;
+      const { type, coordinates } = feature.geometry;
+      if (!Object.hasOwn(CATEGORY, category) || !["Point", "MultiPoint"].includes(type)) continue;
+      const positions = type === "Point" ? [coordinates] : coordinates;
+      const [lon, lat] = positions[0];
+      const spot = { id: feature.id, name, desc: description, category, lon, lat };
+      iconFeatureIds.add(feature.id);
+      spots.push(spot);
+      spotsById.set(feature.id, spot);
+      for (const [x, y] of positions.slice(1)) extraPins.push({ ...spot, lon: x, lat: y });
+    }
+
     function requireSpot(id) {
       const spot = spotsById.get(id);
       if (!spot) throw new Error(`Unknown spot ID: ${id}`);
@@ -675,7 +691,7 @@ map.addControl(new maplibregl.NavigationControl(), "top-right");    // ◆ ポ�
 
   renderVisibleSpotList();
 map.on("load", () => {
-  if (additionSnapshot) GyodaMapPreview.install(map, additionSnapshot);
+  if (additionSnapshot) GyodaMapPreview.install(map, additionSnapshot, iconFeatureIds);
   // ===== 観光テーマエリア（境界のないグラデーション） =====
   map.addSource("tourism-areas", {
     type: "geojson",
@@ -1020,7 +1036,7 @@ function createCustomMarkerElement(spot, category) {
   return null;
 }
 
-     spots.forEach((spot) => {
+  [...spots, ...extraPins].forEach((spot) => {
   const c = CATEGORY[spot.category] ?? { label: "その他", color: "#64748b" };
 
   const markerEl = createCustomMarkerElement(spot, c);

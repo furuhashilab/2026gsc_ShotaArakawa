@@ -69,10 +69,13 @@
     measure();
   }
   const layerIds = ["preview-added-point", "preview-added-line", "preview-added-fill"];
-  function install(map, snapshot) {
+  function install(map, snapshot, iconFeatureIds = new Set()) {
     const collection = snapshot.geojson;
     if (!collection.features.length) return;
-    const rendered = { type: "FeatureCollection", features: collection.features.map(feature => ({ type: "Feature", geometry: feature.geometry, properties: { id: feature.id, color: feature.gyoda.color } })) };
+    // Fit the complete collection, but don't draw circles under category icons.
+    const rendered = { type: "FeatureCollection", features: collection.features
+      .filter(feature => !iconFeatureIds.has(feature.id))
+      .map(feature => ({ type: "Feature", geometry: feature.geometry, properties: { id: feature.id, color: feature.gyoda.color } })) };
     map.addSource("preview-additions", { type: "geojson", data: rendered });
     map.addLayer({ id: "preview-added-fill", type: "fill", source: "preview-additions", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": ["get", "color"], "fill-opacity": 0.35 } });
     map.addLayer({ id: "preview-added-line", type: "line", source: "preview-additions", filter: ["!=", ["geometry-type"], "Point"], paint: { "line-color": ["get", "color"], "line-width": 4 } });
