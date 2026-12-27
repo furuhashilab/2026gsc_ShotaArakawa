@@ -793,12 +793,11 @@ body.route-story-open .map-header {
   border: 0;
   background: transparent;
   cursor: pointer;
-  transform: translateY(0);
-  transition: transform 140ms ease, filter 140ms ease;
+  /* MapLibre updates transform on every frame while the map moves. */
+  transition: filter 140ms ease;
 }
 
 .custom-marker:hover {
-  transform: translateY(-3px);
   filter: drop-shadow(0 8px 10px rgba(38, 30, 18, 0.24));
 }
 
